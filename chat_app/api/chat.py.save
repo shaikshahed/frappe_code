@@ -1,0 +1,45 @@
+import frappe
+from frappe import _
+
+@frappe.whitelist()
+def get_user_chats():
+    """
+    Return chats where the logged-in user is a participant
+    """
+    user = frappe.session.user
+
+    if user == "Guest":
+        frappe.throw(_("Not permitted"), frappe.PermissionError)
+
+    chat_ids = frappe.get_all(
+        "Chat Participant",
+        filters={"user": user},
+        pluck="chat"
+    )
+
+    if no
+
+
+
+
+
+
+   return []
+
+    chats = frappe.get_all(
+        "Chat",
+        filters={"name": ["in", chat_ids]},
+        fields=["name", "title", "modified"]
+    )
+
+    return chats
+@frappe.whitelist()
+def send_message(chat, message):
+    """
+    Send a message to a chat.
+    Only participants of the chat are allowed.
+    """
+    user = frappe.session.user
+
+    if user == "Guest":
+     
